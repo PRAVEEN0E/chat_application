@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CODEX Chat</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Socket.io -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- Three.js -->
+  <script src="https://unpkg.com/three@0.158.0/build/three.min.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    #bg3d { position: fixed; inset: 0; z-index: -1; }
+    /* mobile safe area for notches */
+    .safe { padding-bottom: env(safe-area-inset-bottom); }
+    /* custom scrollbar */
+    #chatBox::-webkit-scrollbar { width: 8px; }
+    #chatBox::-webkit-scrollbar-thumb { background: #334155; border-radius: 8px; }
+  </style>
+</head>
+
+<body class="bg-gray-900 text-white min-h-screen">
+
+  <!-- 3D background -->
+  <canvas id="bg3d"></canvas>
+
+  <!-- Container -->
+  <div class="min-h-screen sm:min-h-0 sm:h-screen flex items-center justify-center p-3">
+    <!-- Card -->
+    <div class="backdrop-blur-md bg-slate-800/60 border border-slate-500/20 rounded-2xl shadow-2xl w-full max-w-md h-[100vh] sm:h-[88vh] flex flex-col overflow-hidden">
+
+      <!-- Header -->
+      <div class="flex items-center justify-between px-4 py-3 bg-slate-900/60 border-b border-slate-500/20">
+        <div class="text-lg sm:text-xl font-extrabold">💬 CODEX Chat</div>
+        <div id="userBadge" class="text-xs sm:text-sm text-slate-300"></div>
+      </div>
+
+      <!-- Chat -->
+      <div id="chatBox" class="flex-1 overflow-y-auto p-3 space-y-3"></div>
+
+      <!-- Login row -->
+      <div id="loginSection" class="safe sticky bottom-0 bg-slate-900/70 border-t border-slate-500/20 px-3 py-3 flex gap-2">
+        <input id="nameInput" type="text" inputmode="text" autocomplete="name"
+               placeholder="Enter your name to join..."
+               class="flex-1 px-4 py-2 rounded-lg text-black outline-none" />
+        <button id="loginBtn"
+                class="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-600 font-semibold">
+          Join
+        </button>
+      </div>
+
+      <!-- Input row -->
+      <div id="inputSection" class="hidden safe sticky bottom-0 bg-slate-900/70 border-t border-slate-500/20 px-3 py-3 flex gap-2">
+        <input id="msgInput" type="text" inputmode="text"
+               placeholder="Type a message..."
+               class="flex-1 px-4 py-2 rounded-lg text-black outline-none" />
+        <button id="sendBtn"
+                class="px-5 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-600 font-semibold">
+          Send
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modules -->
+  <script type="module" src="./js/socket.js"></script>
+  <script type="module" src="./js/bg3d.js"></script>
+  <script type="module" src="./js/ui.js"></script>
+  <script type="module" src="./js/chat.js"></script>
+</body>
+</html>
